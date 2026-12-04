@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>FLOP Claim Loop</title></head>
+<body style="font-family:sans-serif;padding:24px">
+<h2>FLOP Testnet — Claim Loop (JSON persis)</h2>
+<p id="status">Menyiapkan...</p>
+<p>Ketukan terkirim: <b id="count">0</b></p>
+<p id="last"></p>
+<script>
+var BODY = "{\"address\":\"5GwwBUN2KvfMp1z82Ecnh9BRMBf8hUTcMir6d7TEe62bdvth\",\"nonce\":\"1796397641189\",\"signature\":\"0x8a288df759f11b7f4ff4e54f9c6baac4339416a7713ab994b13b424ba63c3a7a5ac46103f67b1bff38befc125bc0bbff99379335a1ba4949a1d81a8148bba48c\"}";
+var n = 0;
+function tap(){
+  n++;
+  document.getElementById("count").textContent = n;
+  document.getElementById("last").textContent = "Ketukan terakhir: " + new Date().toLocaleTimeString();
+  document.getElementById("status").textContent = "Mengirim tiap 30 detik...";
+  fetch("https://faucet.flop.network/v1/testnet/agent-claims", {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: BODY}).catch(function(e){});
+}
+tap();
+setInterval(tap, 30000);
+</script>
+</body></html>
